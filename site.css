@@ -232,3 +232,12 @@ html[lang="zh-Hant"] [style*="IBM Plex Mono"] {
 .inv-card--sold .inv-price { opacity: .5; }
 .inv-cta--muted { background: transparent; color: #0B5FB4 !important; border: 1px solid #C9D6E4; }
 .inv-cta--muted:hover { background: #F2F7FC; border-color: #0B5FB4; }
+
+/* 降價的琴：原價劃掉放在新價前面，讓客人一眼看出省了多少 */
+.inv-was {
+  text-decoration: line-through;
+  color: #9AA3AD;
+  font-size: 16px;
+  font-weight: 400;
+  margin-right: 8px;
+}
