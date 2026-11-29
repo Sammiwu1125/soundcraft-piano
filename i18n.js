@@ -42,6 +42,8 @@
     'INCLUDED': '已包含',
     'Delivery + tuning': '運費與調音',
     'Enquire about this piano': '詢問這台鋼琴',
+    'SOLD': '已售出',
+    'Ask about similar pianos': '詢問類似的鋼琴',
 
     // ── 為什麼選擇我們 ──
     'WHY SOUNDCRAFT': '為什麼選擇 SOUNDCRAFT',

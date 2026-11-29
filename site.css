@@ -218,3 +218,17 @@ html[lang="zh-Hant"] [style*="IBM Plex Mono"] {
   .cities > div:last-child:nth-child(4n+3) { grid-column: auto; }
   .cities > div:last-child:nth-child(2n+1) { grid-column: span 2; }
 }
+
+/* ── 已售出的琴 ──
+   留在頁面上（看得出我們真的賣得掉），但一眼就要分得出來：
+   照片降彩度、角落掛牌、價格淡化，按鈕從主要樣式降級為次要，
+   文案也改掉 —— 對一台賣掉的琴說「詢問這台鋼琴」會誤導客戶。 */
+.sold-badge {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .12em;
+  color: #FFFFFF; background: #102A45; padding: 4px 10px;
+}
+.inv-card--sold .gal-slide img { filter: grayscale(.6); opacity: .7; }
+.inv-card--sold .inv-price { opacity: .5; }
+.inv-cta--muted { background: transparent; color: #0B5FB4 !important; border: 1px solid #C9D6E4; }
+.inv-cta--muted:hover { background: #F2F7FC; border-color: #0B5FB4; }
