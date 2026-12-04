@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ── 到府日期：不接受過去的日期，週日不營業 ──
   var dateEl = document.getElementById('bk-date');
-  var dateError = document.getElementById('date-error');
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -30,14 +29,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var d = parseDate(v);
     if (!d) return '';
     return DAYS[d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear();
-  }
-  function isSunday(v) {
-    var d = parseDate(v);
-    return !!d && d.getDay() === 0;
-  }
-  function showDateError(on) {
-    if (dateError) dateError.style.display = on ? 'flex' : 'none';
-    if (dateEl) dateEl.style.borderColor = on ? '#F2740B' : '#D5E1EC';
   }
 
   // 已談定或休假的時段不再開放選擇。清單來自公開的 blocked_slots，
@@ -56,7 +47,6 @@ document.addEventListener('DOMContentLoaded', function () {
       String(today.getMonth() + 1).padStart(2, '0') + '-' +
       String(today.getDate()).padStart(2, '0');
     dateEl.addEventListener('change', function () {
-      showDateError(isSunday(dateEl.value));
       applyAvailability();
     });
     applyAvailability();
@@ -67,14 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
     var f = new FormData(form);
     var g = function (k) { return (f.get(k) || '').toString().trim(); };
 
-
-    // 週日不營業，送出前擋下
-    if (isSunday(g('preferredDate'))) {
-      showDateError(true);
-      if (dateEl) { dateEl.focus(); dateEl.scrollIntoView({ block: 'center' }); }
-      return;
-    }
-    showDateError(false);
     // 地址在這一步就收齊，客戶不必再跑第二頁
     var address = g('street') + (g('unit') ? ', ' + g('unit') : '') +
       (g('city') ? ', ' + g('city') : '') + ', BC';
@@ -185,7 +167,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   resetBtn.addEventListener('click', function () {
     form.reset();
-    showDateError(false);
     successView.style.display = 'none';
     formView.style.display = 'block';
   });

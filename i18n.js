@@ -163,8 +163,7 @@
       '送出後，到府時間會從上方顯示的時間改成你新選的這個時間，我們會再寄一封確認信給你。',
     'CITY': '城市',
     'When we come': '到府時間',
-    'We visit Monday to Saturday. Change this if the time no longer works.':
-      '我們的到府服務為週一至週六。時間如果有變動，請直接在這裡修改。',
+    'Change this if the time no longer works.': '時間如果有變動，請直接在這裡修改。',
     'Nothing is charged at this step.': '這一步不會產生任何費用。',
     'Thank you — we have your address.': '謝謝你，我們已收到地址。',
     'We will confirm the visit by phone or email shortly. If anything changes, call or text us at':
@@ -229,10 +228,8 @@
     'Times not available': '不開放的時段',
     'That day is fully booked. Please choose another date, or write a time below and we will see what we can do.':
       '這一天已經排滿了。請換一天，或在下面寫下你方便的時間，我們再想辦法。',
-    'We visit Monday to Saturday. Pick a date, then a time slot or write your own below.':
-      '我們的到府服務為週一至週六。請先選日期，時段可以按下方按鈕或自己填寫。',
-    'Sundays are not available. Please choose another day.':
-      '週日不提供服務，請改選其他日期。',
+    'Pick a date, then a time slot or write your own below.':
+      '請先選日期，時段可以按下方按鈕或自己填寫。',
     'Anything else we should know': '其他想讓我們知道的事',
     'Send request': '送出預約',
     'We reply within one business day.': '我們會在一個工作天內回覆。',
