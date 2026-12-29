@@ -1,0 +1,209 @@
+/* ── 調音紀錄與琴況報告 ───────────────────────────────────────
+   原本是一份可填寫的 PDF，改成網頁版：平板手指就能點，填完直接列印。
+   刻意不沿用 ticket.css —— 那份的列印樣式會把整頁內容藏起來（它只印
+   另外組出來的收據），這裡是「表單本身就是要印的東西」，兩種需求相反。
+   ────────────────────────────────────────────────────────── */
+
+:root {
+  --brand: #0B5FB4;
+  --brand-dark: #0A54A0;
+  --ink: #111418;
+  --muted: #7B848F;
+  --line: #D5E1EC;
+  --line-soft: #E6EBF0;
+  --tint: #F2F7FC;
+  --mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #F7F9FB;
+  color: var(--ink);
+  font-family: Inter, 'Noto Sans TC', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* iPad 上點選不要跳出放大鏡與文字選取 */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── 畫面上的工具列（不列印）── */
+.rp-bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.rp-bar img { height: 34px; width: auto; display: block; }
+.rp-bar-spacer { flex: 1; }
+.rp-saved { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+.rp-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 18px; border: 1px solid transparent; border-radius: 5px;
+  font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  white-space: nowrap; background: var(--brand); color: #FFFFFF;
+}
+.rp-btn:hover { background: var(--brand-dark); }
+.rp-btn--ghost { background: #FFFFFF; color: var(--ink); border-color: var(--line); }
+.rp-btn--ghost:hover { border-color: var(--brand); color: var(--brand); background: #FFFFFF; }
+
+/* ── 紙張 ── */
+.rp-page {
+  max-width: 920px; margin: 22px auto 80px;
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px;
+  padding: 34px 38px 40px;
+}
+
+.rp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.rp-head img.logo { height: 54px; width: auto; display: block; }
+.rp-co { text-align: right; font-size: 11.5px; line-height: 1.65; color: #444; }
+.rp-co strong { color: #111; font-weight: 600; }
+
+.rp-page h1 {
+  margin: 20px 0 2px; font-family: Poppins, 'Noto Sans TC', sans-serif;
+  font-size: 25px; font-weight: 600; letter-spacing: -.01em;
+}
+.rp-sub { margin: 0 0 4px; font-size: 13.5px; color: var(--muted); }
+
+/* ── 區段標題：左側品牌藍色條 ── */
+.rp-sec {
+  margin: 26px 0 14px; padding: 7px 0 7px 12px;
+  border-left: 4px solid var(--brand); background: var(--tint);
+  font-family: Poppins, 'Noto Sans TC', sans-serif; font-size: 15px; font-weight: 600;
+}
+
+.rp-label {
+  display: block; margin-bottom: 6px;
+  font-size: 12px; color: var(--muted);
+}
+.rp-field { margin-bottom: 14px; }
+.rp-row { display: grid; gap: 16px; }
+.rp-row--2 { grid-template-columns: 2fr 1fr; }
+.rp-row--3 { grid-template-columns: 1fr 1fr 1fr; }
+
+input[type=text], input[type=date], textarea {
+  width: 100%; padding: 11px 12px;
+  font-family: inherit; font-size: 15px; color: var(--ink);
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 5px;
+}
+textarea { min-height: 76px; resize: vertical; line-height: 1.55; }
+input:focus, textarea:focus { outline: none; border-color: var(--brand); }
+
+/* ── 勾選方塊 ──
+   用自己畫的方塊而不是瀏覽器原生的 checkbox：原生的在平板上太小不好點，
+   而且各家瀏覽器列印出來的樣子差很多，有的乾脆不印。 */
+.rp-opt { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.rp-opt input { position: absolute; opacity: 0; width: 0; height: 0; }
+.rp-box {
+  flex: none; width: 19px; height: 19px;
+  border: 1.5px solid #9AA6B2; border-radius: 3px; background: #FFFFFF;
+  position: relative;
+}
+.rp-opt input:checked + .rp-box { border-color: var(--brand); background: var(--brand); }
+.rp-opt input:checked + .rp-box::after {
+  content: ''; position: absolute; left: 5.5px; top: 1.5px;
+  width: 5px; height: 10px; border: solid #FFFFFF;
+  border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+.rp-opt input:focus-visible + .rp-box { outline: 2px solid var(--brand); outline-offset: 2px; }
+.rp-opt-text { font-size: 14.5px; }
+
+.rp-types { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 4px 0; }
+
+/* ── 表格 ── */
+.rp-table { width: 100%; border-collapse: collapse; }
+.rp-table th {
+  text-align: left; padding: 0 8px 7px 0; font-size: 11.5px;
+  color: var(--muted); font-weight: 500;
+}
+.rp-table td { padding: 3px 8px 3px 0; vertical-align: middle; }
+.rp-table td:last-child, .rp-table th:last-child { padding-right: 0; }
+.rp-table input { padding: 9px 10px; font-size: 14px; }
+.rp-table th.mid, .rp-table td.mid { text-align: center; width: 92px; }
+.rp-table td.mid .rp-opt { justify-content: center; }
+.rp-comp { font-size: 14.5px; }
+/* 桌機有欄位表頭了，選項旁邊不必再寫一次名稱；手機版才需要（見下方斷點） */
+.rp-opt-name { display: none; }
+
+.rp-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+
+.rp-foot {
+  margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line-soft);
+  font-size: 11.5px; line-height: 1.6; color: var(--muted);
+}
+
+/* 手機與直立平板：表格排不下，改成一列一塊 */
+@media (max-width: 760px) {
+  .rp-page { margin: 12px; padding: 20px 16px 28px; border-radius: 6px; }
+  .rp-row--2, .rp-row--3 { grid-template-columns: 1fr; gap: 0; }
+  .rp-row--2 > *, .rp-row--3 > * { margin-bottom: 14px; }
+  .rp-head { flex-direction: column; gap: 12px; }
+  .rp-co { text-align: left; }
+
+  .rp-table, .rp-table tbody, .rp-table tr, .rp-table td { display: block; width: 100%; }
+  .rp-table thead { display: none; }
+  .rp-table tr {
+    border: 1px solid var(--line); border-radius: 6px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .rp-table td { padding: 0 0 10px; }
+  .rp-table td:last-child { padding-bottom: 0; }
+  /* 沒有表頭了，欄位名稱改由每格自己帶 */
+  .rp-table td::before {
+    content: attr(data-label); display: block; margin-bottom: 5px;
+    font-size: 11.5px; color: var(--muted);
+  }
+  .rp-table td.mid { width: auto; text-align: left; }
+  /* 琴況那張表：元件名稱當標題，四個選項在底下排成可換行的一列 */
+  .rp-table td.comp { font-weight: 600; padding-bottom: 8px; }
+  .rp-table td.comp::before { content: none; }
+  .rp-table td.mid { display: inline-flex; width: auto; padding: 0 16px 8px 0; }
+  .rp-table td.mid::before { content: none; }
+  .rp-opt-name { display: inline; }
+}
+
+/* ── 列印 ──
+   這一頁跟收據不同：表單本身就是要給客戶的那張紙，所以不另外組版面，
+   直接把螢幕上的樣子印出來，看到什麼就印什麼。 */
+@media print {
+  /* 邊界 0 是為了甩掉瀏覽器自己加的頁首頁尾（日期時間、網址、頁碼）。
+     CSS 關不掉它們，但紙張沒有留白時瀏覽器就沒有地方可以畫。 */
+  @page { margin: 0; }
+
+  body { background: #FFFFFF; }
+  .no-print { display: none !important; }
+
+  .rp-page {
+    max-width: none; margin: 0; border: none; border-radius: 0;
+    padding: 12mm 14mm;
+  }
+  .rp-page h1 { font-size: 21px; margin-top: 14px; }
+
+  /* 空白欄位印出來要看得到底線，不然客戶拿到的是一片空白 */
+  input[type=text], input[type=date], textarea {
+    border: none; border-bottom: 1px solid #BBB; border-radius: 0;
+    padding: 2px 0; font-size: 12px; background: transparent;
+  }
+  textarea { min-height: 54px; }
+  .rp-table input { padding: 2px 0; font-size: 11.5px; }
+
+  /* 日期欄的日曆圖示是給螢幕上點的，印在紙上只是雜訊 */
+  input[type=date]::-webkit-calendar-picker-indicator { display: none; }
+
+  /* 瀏覽器預設不印背景色，勾選的方塊會整個變白。這行強制印出來。 */
+  .rp-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .rp-sec {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    margin: 16px 0 10px; font-size: 13px; padding: 5px 0 5px 10px;
+  }
+
+  .rp-table th { font-size: 10.5px; }
+  .rp-comp, .rp-opt-text { font-size: 11.5px; }
+  .rp-box { width: 15px; height: 15px; }
+  .rp-opt input:checked + .rp-box::after { left: 4.2px; top: 1px; width: 4px; height: 8px; }
+
+  /* 區段不要被分頁從中間切開 */
+  .rp-block { break-inside: avoid; page-break-inside: avoid; }
+}

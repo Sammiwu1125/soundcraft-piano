@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Piano Tuning Record &amp; Condition Report — Soundcraft Piano Service</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="report.css?v=1">
+</head>
+<body>
+
+<!-- 畫面上的工具列。列印時整條消失。 -->
+<div class="rp-bar no-print">
+  <a href="ticket.html" style="line-height: 0">
+    <img src="assets/logo-h-tight.png" alt="Soundcraft Piano Service">
+  </a>
+  <div class="rp-bar-spacer"></div>
+  <span id="saved" class="rp-saved"></span>
+  <button id="clear-btn" type="button" class="rp-btn rp-btn--ghost">Clear form</button>
+  <button id="print-btn" type="button" class="rp-btn">Print</button>
+</div>
+
+<main class="rp-page">
+
+  <header class="rp-head rp-block">
+    <img class="logo" src="assets/logo-h-tight.png" alt="Soundcraft Piano Service">
+    <div class="rp-co">
+      <strong>Soundcraft Piano Service</strong>
+      <div>(236) 622-5636</div>
+      <div>rrrick1324@gmail.com</div>
+      <div>soundcraftpianoservice.ca</div>
+    </div>
+  </header>
+
+  <h1>Piano Tuning Record &amp; Condition Report</h1>
+  <p class="rp-sub">Service history and brief visual / functional assessment</p>
+
+  <!-- ════ 鋼琴與客戶資料 ════ -->
+  <section class="rp-block">
+    <div class="rp-sec">Piano and customer information</div>
+
+    <div class="rp-row rp-row--2">
+      <div class="rp-field">
+        <label class="rp-label" for="customer">Customer / institution</label>
+        <input id="customer" type="text">
+      </div>
+      <div class="rp-field">
+        <label class="rp-label" for="report_date">Report date</label>
+        <input id="report_date" type="date">
+      </div>
+    </div>
+
+    <div class="rp-row rp-row--3">
+      <div class="rp-field">
+        <label class="rp-label" for="make">Make / brand</label>
+        <input id="make" type="text">
+      </div>
+      <div class="rp-field">
+        <label class="rp-label" for="model">Model</label>
+        <input id="model" type="text">
+      </div>
+      <div class="rp-field">
+        <label class="rp-label" for="serial">Serial number</label>
+        <input id="serial" type="text">
+      </div>
+    </div>
+
+    <div class="rp-field">
+      <span class="rp-label">Type</span>
+      <div class="rp-types">
+        <label class="rp-opt"><input type="radio" name="type" value="Upright"><span class="rp-box"></span><span class="rp-opt-text">Upright</span></label>
+        <label class="rp-opt"><input type="radio" name="type" value="Grand"><span class="rp-box"></span><span class="rp-opt-text">Grand</span></label>
+        <label class="rp-opt"><input type="radio" name="type" value="Other"><span class="rp-box"></span><span class="rp-opt-text">Other</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 調音紀錄 ════ -->
+  <section class="rp-block">
+    <div class="rp-sec">Tuning record</div>
+    <table class="rp-table" id="visits">
+      <thead>
+        <tr>
+          <th style="width: 17%">Service date</th>
+          <th style="width: 30%">Service performed</th>
+          <th style="width: 15%">Before A4 (Hz)</th>
+          <th style="width: 15%">After A4 (Hz)</th>
+          <th>Technician</th>
+        </tr>
+      </thead>
+      <tbody><!-- 三列由 report.js 產生 --></tbody>
+    </table>
+    <p class="rp-note">Enter measured A4 pitch when available, leave blank if not measured.</p>
+  </section>
+
+  <!-- ════ 琴況評估 ════ -->
+  <section class="rp-block">
+    <div class="rp-sec">Brief piano condition assessment</div>
+    <table class="rp-table" id="conditions">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th class="mid">Good</th>
+          <th class="mid">Fair</th>
+          <th class="mid">Needs attention</th>
+          <th class="mid">Not checked</th>
+        </tr>
+      </thead>
+      <tbody><!-- 七列由 report.js 產生 --></tbody>
+    </table>
+  </section>
+
+  <!-- ════ 觀察與建議 ════ -->
+  <section class="rp-block">
+    <div class="rp-sec">Findings and recommendations</div>
+
+    <div class="rp-field">
+      <label class="rp-label" for="observations">Observations / work completed</label>
+      <textarea id="observations"></textarea>
+    </div>
+
+    <div class="rp-field">
+      <label class="rp-label" for="recommendations">Recommendations / next service</label>
+      <textarea id="recommendations"></textarea>
+    </div>
+
+    <div class="rp-row rp-row--2">
+      <div class="rp-field">
+        <label class="rp-label" for="technician_name">Technician name / initials</label>
+        <input id="technician_name" type="text">
+      </div>
+      <div class="rp-field">
+        <label class="rp-label" for="next_tuning_due">Next tuning due (suggested)</label>
+        <input id="next_tuning_due" type="text">
+      </div>
+    </div>
+  </section>
+
+  <p class="rp-foot">
+    This brief assessment reflects accessible areas and observed function at the time of service.
+    It is not a valuation or a comprehensive structural inspection.
+  </p>
+
+</main>
+
+<script src="report.js?v=1"></script>
+</body>
+</html>

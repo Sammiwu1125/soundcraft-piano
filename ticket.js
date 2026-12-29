@@ -62,6 +62,7 @@
     bkAccess: '進出說明', bkEmail: '電子郵件', bkAwaitingAddress: '尚未填地址',
     // 寄給客戶的動作
     sendConfirm: '寄確認信', resendConfirm: '重寄確認信', sendReschedule: '寄改期連結',
+    conditionReport: '琴況報告',
     bkConfirmed: '已寄確認信',
     markFailed: '無法記錄確認信已寄出：',
     // 封鎖時段
