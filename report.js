@@ -171,8 +171,48 @@
     swapped = [];
   });
 
-  // ── 按鈕 ──
-  $('print-btn').addEventListener('click', function () { window.print(); });
+  // ── 列印 ──
+  // iOS 上有兩種情況 window.print() 會完全沒有反應 —— 按下去什麼都不發生，
+  // 連錯誤訊息都沒有：
+  //   1. 從主畫面捷徑開啟（獨立模式）
+  //   2. 用 Chrome / Edge / Firefox 開（iOS 上它們都沒有實作 print）
+  // iOS 的 Safari 本身沒問題。這兩種情況不能默默失敗，要告訴使用者該怎麼做。
+  function printProblem() {
+    var ua = navigator.userAgent;
+    // iPadOS 13 之後 iPad 的 UA 會偽裝成 Mac，要靠觸控點數才認得出來
+    var ios = /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!ios) return null;
+    if (navigator.standalone === true) return 'standalone';
+    if (/CriOS|FxiOS|EdgiOS/.test(ua)) return 'browser';
+    return null;
+  }
+
+  $('print-btn').addEventListener('click', function () {
+    var problem = printProblem();
+
+    // 主畫面捷徑：把同一頁丟到 Safari 開。草稿存在本機、同一個網域，
+    // 所以填好的內容會跟著過去，在 Safari 直接印就好。
+    if (problem === 'standalone') {
+      window.open(location.href, '_blank');
+      return;
+    }
+
+    if (problem === 'browser') {
+      alert('This browser cannot print web pages on iPhone or iPad.\n\n' +
+        'Open this page in Safari, then use the Share button and choose Print.');
+      return;
+    }
+
+    window.print();
+  });
+
+  // 會有問題的情況先把按鈕文字改掉，不要讓人按了才發現要繞路
+  (function labelPrintButton() {
+    var problem = printProblem();
+    if (problem === 'standalone') $('print-btn').textContent = 'Open in Safari to print';
+    else if (problem === 'browser') $('print-btn').textContent = 'How to print';
+  })();
 
   $('clear-btn').addEventListener('click', function () {
     if (!confirm('Clear the whole form? This cannot be undone.')) return;
